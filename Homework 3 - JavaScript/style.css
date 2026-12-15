@@ -1,0 +1,63 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Game board */
+main {
+    display: grid;
+    grid-template-columns: repeat(10, 70px);
+    justify-content: center;
+    gap: 18px;
+    padding: 30px;
+    width: fit-content;
+    margin: auto;
+    background-color: #eeeeee;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+main div {
+    width: 70px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+}
+
+
+/* Four FizzBuzz classes */
+.number {
+    background-color: rgb(211, 211, 211);
+}
+
+.fizz {
+    background-color: rgb(65, 105, 225);
+    color: white;
+}
+
+.buzz {
+    background-color: rgb(255, 166, 0);
+}
+
+.fizzbuzz {
+    background-color: rgb(220, 20, 60);
+    color: white;
+}
+
+
+/* Tablet */
+@media (max-width: 991px) {
+    main {
+        grid-template-columns: repeat(5, 70px);
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 575px) {
+    main {
+        grid-template-columns: 70px;
+    }
+}
