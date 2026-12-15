@@ -1,10 +1,48 @@
 const container = document.getElementById("fizzbuzz-container");
+const message = document.getElementById("message");
+
+function clearParentElement(parent) {
+    while (parent.firstChild) {
+        parent.removeChild(parent.firstChild);
+    }
+}
+
+function clearAll() {
+    clearParentElement(container);
+    message.textContent = "";
+}
 
 function generate() {
-    const fizz = 3;
-    const buzz = 5;
+    const start = document.getElementById("start").valueAsNumber;
+    const end   = document.getElementById("end").valueAsNumber;
+    const fizz  = document.getElementById("fizz").valueAsNumber;
+    const buzz  = document.getElementById("buzz").valueAsNumber;
 
-    for (let i = 1; i <= 100; i++) {
+    message.textContent = "";
+
+    if (!Number.isInteger(start) || !Number.isInteger(end) || !Number.isInteger(fizz) || !Number.isInteger(buzz)) {
+        message.textContent = "Please enter four valid integers.";
+        return false;
+    }
+
+    if (fizz <= 0 || buzz <= 0) {
+        message.textContent = "Fizz and Buzz must be bigger than 0.";
+        return false;
+    }
+
+    if (start > end) {
+        message.textContent = "Start must not be bigger than end.";
+        return false;
+    }
+
+    if (end - start + 1 > 1000) {
+        message.textContent = "Please choose a range of 1000 numbers or fewer.";
+        return false;
+    }
+
+    clearAll();
+
+    for (let i = start; i <= end; i++) {
         const div = document.createElement("div");
         div.id = "myid" + i;
 
@@ -29,6 +67,11 @@ function generate() {
 
         container.appendChild(div);
     }
+
+    return true;
 }
+
+document.getElementById("generate-manual").addEventListener("click", generate);
+document.getElementById("clear").addEventListener("click", clearAll);
 
 generate();

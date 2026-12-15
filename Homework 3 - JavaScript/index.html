@@ -9,6 +9,35 @@
 </head>
 <body>
     <h1>FizzBuzz Generator</h1>
+
+    <section class="controls">
+        <div>
+            <p>Starting Value</p>
+            <input type="number" id="start" value="1">
+        </div>
+
+        <div>
+            <p>Ending Value</p>
+            <input type="number" id="end" value="100">
+        </div>
+
+        <div>
+            <p>Fizz Value</p>
+            <input type="number" id="fizz" value="3">
+        </div>
+
+        <div>
+            <p>Buzz Value</p>
+            <input type="number" id="buzz" value="5">
+        </div>
+    </section>
+
+    <button id="generate-manual">Generate</button>
+    <button id="clear">Clear All</button>
+
+    <!-- Message for errors -->
+    <p id="message"></p>
+    
     <main id="fizzbuzz-container"></main>
 </body>
 </html>

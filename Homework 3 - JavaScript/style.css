@@ -3,6 +3,37 @@ body {
     text-align: center;
 }
 
+/* Control panel (top) */
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.controls p {
+    margin: 0;
+}
+
+.controls div {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    width: 105px;
+    padding: 8px;
+}
+
+button {
+    padding: 15px;
+}
+
+#message {
+    color: red;
+}
+
 /* Game board */
 main {
     display: grid;
@@ -45,7 +76,6 @@ main div {
     background-color: rgb(220, 20, 60);
     color: white;
 }
-
 
 /* Tablet */
 @media (max-width: 991px) {
