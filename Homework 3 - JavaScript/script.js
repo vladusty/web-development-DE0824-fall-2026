@@ -1,6 +1,21 @@
 const container = document.getElementById("fizzbuzz-container");
 const message = document.getElementById("message");
 
+// RANDOM NUMBER
+function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+
+// RANDOM GENERATION
+function randomGenerate() {
+    document.getElementById("start").value = 1;
+    document.getElementById("end").value = randomInt(30, 100);
+    document.getElementById("fizz").value = randomInt(2, 10);
+    document.getElementById("buzz").value = randomInt(2, 10);
+    generate();
+}
+
 function clearParentElement(parent) {
     while (parent.firstChild) {
         parent.removeChild(parent.firstChild);
@@ -72,6 +87,7 @@ function generate() {
 }
 
 document.getElementById("generate-manual").addEventListener("click", generate);
+document.getElementById("generate").addEventListener("click", randomGenerate);
 document.getElementById("clear").addEventListener("click", clearAll);
 
 generate();
