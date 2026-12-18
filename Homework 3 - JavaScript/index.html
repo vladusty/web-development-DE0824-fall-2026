@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FizzBuzz Generator</title>
+    <title>FizzBuzz Survival</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>FizzBuzz Generator</h1>
+    <h1>FizzBuzz Survival</h1>
+    <h2>Collect all green blocks. Avoid Buzzes, Fizzes and Fizbuzzes!</h2>
     <section class="controls">
         <div>
             <p>Starting Value</p>
@@ -34,10 +35,12 @@
     <button id="generate-manual">Generate</button>
     <button id="generate">Random Generate</button>
     <button id="clear">Clear All</button>
+    <button id="start-game">Start Game</button>
 
     <!-- Message for errors -->
     <p id="message"></p>
-    
+    <p id="status">Score: 0</p>
+
     <main id="fizzbuzz-container"></main>
 </body>
 </html>
