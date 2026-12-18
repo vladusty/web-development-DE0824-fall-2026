@@ -42,12 +42,28 @@ function clearAll() {
 
 // GENERATE FIZZBUZZ
 function generate() {
-    const start = document.getElementById("start").valueAsNumber;
-    const end = document.getElementById("end").valueAsNumber;
-    const fizz = document.getElementById("fizz").valueAsNumber;
-    const buzz = document.getElementById("buzz").valueAsNumber;
+    const rawStart = document.getElementById("start").value;
+    const rawEnd = document.getElementById("end").value;
+    const rawFizz = document.getElementById("fizz").value;
+    const rawBuzz = document.getElementById("buzz").value;
 
-    message.textContent = "";
+    // Check for empty input fields
+    if (rawStart === "" || rawEnd === "" || rawFizz === "" || rawBuzz === "") {
+        message.textContent = "Please fill in all four fields.";
+        return false;
+    }
+
+    // Convert strings to numbers
+    const start = Number(rawStart);
+    const end = Number(rawEnd);
+    const fizz = Number(rawFizz);
+    const buzz = Number(rawBuzz);
+
+    // Limit the allowed range of numbers
+    if (start < -10000 || end > 10000) {
+        message.textContent = "Please enter values between -10000 and 10000.";
+        return false;
+    }
 
     if (!Number.isInteger(start) || !Number.isInteger(end) || !Number.isInteger(fizz) || !Number.isInteger(buzz)) {
         message.textContent = "Please enter four valid integers.";
@@ -136,7 +152,6 @@ function startGame() {
 
 // TOUCH BLOCK
 function touchBlock(block) {
-
     if (!playing) {
         return;
     }
@@ -166,7 +181,6 @@ function endGame(text) {
     playing = false;
     statusText.textContent = text + " Score: " + score + " / " + targetScore;
 }
-
 
 // MOUSE EVENTS
 container.addEventListener("mouseleave", function () {
