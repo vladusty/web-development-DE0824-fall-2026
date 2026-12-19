@@ -6,6 +6,12 @@ let playing = false;
 let score = 0;
 let targetScore = 0;
 
+let mouseX = 0;
+let mouseY = 0;
+let mouseInside = false;
+
+let animationFrame;
+
 // GENERATE A RANDOM INTEGER FROM MIN TO MAX (BOTH INCLUSIVE)
 function randomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -32,8 +38,13 @@ function clearParentElement(parent) {
 // RESET GAME STATE AND CLEAR THE FIELD
 function clearAll() {
     playing = false;
+    mouseInside = false;
+
     score = 0;
     targetScore = 0;
+
+    cancelAnimationFrame(animationFrame);
+    container.classList.remove("playing");
 
     // Remove all generated blocks
     clearParentElement(container);
@@ -97,7 +108,7 @@ function generate() {
         if (i % fizz === 0 && i % buzz === 0) {
             div.textContent = "FizzBuzz";
             div.classList.add("fizzbuzz");
-            
+
         } else if (i % fizz === 0) {
             div.textContent = "Fizz";
             div.classList.add("fizz");
@@ -117,10 +128,6 @@ function generate() {
             }
         }
 
-        div.addEventListener("mouseenter", function () {
-            touchBlock(div);
-        });
-
         container.appendChild(div);
     }
 
@@ -132,6 +139,10 @@ function generate() {
 // START GAME
 function startGame() {
     playing = false;
+
+    cancelAnimationFrame(animationFrame);
+    container.classList.remove("playing");
+
     message.textContent = "";
 
     // Restore collected targets for a new attempt
@@ -151,9 +162,15 @@ function startGame() {
     // Reset game state
     score = 0;
     playing = true;
+    mouseInside = false;
 
     statusText.textContent = "Score: 0 / " + targetScore;
 
+    // Start CSS animations
+    container.classList.add("playing");
+
+    // Start collision detection
+    checkCollision();
 }
 
 // TOUCH BLOCK
@@ -181,15 +198,53 @@ function touchBlock(block) {
     }
 }
 
+// CHECK COLLISIONS
+function checkCollision() {
+    if (!playing) {
+        return;
+    }
+
+    if (mouseInside) {
+        const block = document.elementFromPoint(
+            mouseX,
+            mouseY
+        );
+
+        if (block && block.parentElement === container) {
+            touchBlock(block);
+        }
+    }
+
+    if (playing) {
+        animationFrame = requestAnimationFrame(checkCollision);
+    }
+}
+
 
 // END GAME
 function endGame(text) {
     playing = false;
+
+    cancelAnimationFrame(animationFrame);
+    container.classList.remove("playing");
+
     statusText.textContent = text + " Score: " + score + " / " + targetScore;
 }
 
 // MOUSE EVENTS
+container.addEventListener("mouseenter", function (event) {
+    mouseInside = true;
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+});
+
+container.addEventListener("mousemove", function (event) {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+});
+
 container.addEventListener("mouseleave", function () {
+    mouseInside = false;
     if (playing) {
         endGame("You left the board!");
     }

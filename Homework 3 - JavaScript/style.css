@@ -55,6 +55,7 @@ main div {
     justify-content: center;
     align-items: center;
     border-radius: 5px;
+    user-select: none;
 }
 
 
@@ -66,15 +67,84 @@ main div {
 .fizz {
     background-color: rgb(65, 105, 225);
     color: white;
+    z-index: 1;
 }
 
 .buzz {
     background-color: rgb(255, 166, 0);
+    z-index: 1;
 }
 
 .fizzbuzz {
     background-color: rgb(220, 20, 60);
     color: white;
+    z-index: 2;
+}
+
+
+/* Target numbers */
+.target {
+    background-color: rgb(50, 205, 50);
+    font-weight: bold;
+}
+
+
+/* Collected numbers */
+.collected {
+    background-color: rgb(143, 188, 143);
+    color: white;
+}
+
+
+/* Fizz animation */
+.playing .fizz {
+    animation: expand 2s infinite ease-in-out;
+}
+
+@keyframes expand {
+    0%, 100% {
+        transform: scale(0.7);
+    }
+
+    50% {
+        transform: scale(1.8);
+    }
+}
+
+
+/* Buzz animation */
+.playing .buzz {
+    animation: move 3s infinite ease-in-out;
+}
+
+@keyframes move {
+    0%, 100% {
+        transform: translateY(-30px);
+    }
+
+    50% {
+        transform: translateY(30px);
+    }
+}
+
+
+/* FizzBuzz animation */
+.playing .fizzbuzz {
+    animation: rotation 2s infinite linear;
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg) scale(0.8);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.8);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(0.8);
+    }
 }
 
 
