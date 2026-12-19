@@ -6,27 +6,30 @@ let playing = false;
 let score = 0;
 let targetScore = 0;
 
-// RANDOM NUMBER
+// GENERATE A RANDOM INTEGER FROM MIN TO MAX (BOTH INCLUSIVE)
 function randomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-// RANDOM GENERATION
+// GENERATE RANDOM VALUES for START, END, FIZZ, AND BUZZ
 function randomGenerate() {
-    document.getElementById("start").value = 1;
+    document.getElementById("start").value = 1; // The starting value is always 1
     document.getElementById("end").value = randomInt(30, 100);
     document.getElementById("fizz").value = randomInt(2, 10);
     document.getElementById("buzz").value = randomInt(2, 10);
+
+    // Generate a new field using the updated input values
     generate();
 }
 
-// CLEAR ALL
+// REMOVE ALL CHILD ELEMENTS FROM THE PARENT ELEMENT
 function clearParentElement(parent) {
     while (parent.firstChild) {
         parent.removeChild(parent.firstChild);
     }
 }
 
+// RESET GAME STATE AND CLEAR THE FIELD
 function clearAll() {
     playing = false;
     score = 0;
@@ -94,12 +97,15 @@ function generate() {
         if (i % fizz === 0 && i % buzz === 0) {
             div.textContent = "FizzBuzz";
             div.classList.add("fizzbuzz");
+            
         } else if (i % fizz === 0) {
             div.textContent = "Fizz";
             div.classList.add("fizz");
+
         } else if (i % buzz === 0) {
             div.textContent = "Buzz";
             div.classList.add("buzz");
+
         } else {
             div.textContent = i;
             div.classList.add("number");
