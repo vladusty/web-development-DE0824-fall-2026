@@ -5,6 +5,7 @@ const message = document.getElementById("message");
 let playing = false;
 let score = 0;
 let targetScore = 0;
+let startTime = 0;
 
 let mouseX = 0;
 let mouseY = 0;
@@ -45,12 +46,14 @@ function clearAll() {
 
     cancelAnimationFrame(animationFrame);
     container.classList.remove("playing");
-
+    container.classList.remove("game-over");
+    container.classList.remove("game-won");
+    
     // Remove all generated blocks
     clearParentElement(container);
 
-    statusText.textContent = "Score: 0";
-    message.textContent = "";
+    statusText.innerText = "Score: 0";
+    message.innerText = "";
 }
 
 
@@ -63,7 +66,7 @@ function generate() {
 
     // Check for empty input fields
     if (rawStart === "" || rawEnd === "" || rawFizz === "" || rawBuzz === "") {
-        message.textContent = "Please fill in all four fields.";
+        message.innerText = "Please fill in all four fields.";
         return false;
     }
 
@@ -75,27 +78,27 @@ function generate() {
 
     // Limit the allowed range of numbers
     if (start < -10000 || end > 10000) {
-        message.textContent = "Please enter values between -10000 and 10000.";
+        message.innerText = "Please enter values between -10000 and 10000.";
         return false;
     }
 
     if (!Number.isInteger(start) || !Number.isInteger(end) || !Number.isInteger(fizz) || !Number.isInteger(buzz)) {
-        message.textContent = "Please enter four valid integers.";
+        message.innerText = "Please enter four valid integers.";
         return false;
     }
 
     if (fizz <= 0 || buzz <= 0) {
-        message.textContent = "Fizz and Buzz must be bigger than 0.";
+        message.innerText = "Fizz and Buzz must be bigger than 0.";
         return false;
     }
 
     if (start > end) {
-        message.textContent = "Start must not be bigger than end.";
+        message.innerText = "Start must not be bigger than end.";
         return false;
     }
 
     if (end - start + 1 > 1000) {
-        message.textContent = "Please choose a range of 1000 numbers or fewer.";
+        message.innerText = "Please choose a range of 1000 numbers or fewer.";
         return false;
     }
 
@@ -106,19 +109,19 @@ function generate() {
         div.id = "myid" + i;
 
         if (i % fizz === 0 && i % buzz === 0) {
-            div.textContent = "FizzBuzz";
+            div.innerText = "FizzBuzz";
             div.classList.add("fizzbuzz");
 
         } else if (i % fizz === 0) {
-            div.textContent = "Fizz";
+            div.innerText = "Fizz";
             div.classList.add("fizz");
 
         } else if (i % buzz === 0) {
-            div.textContent = "Buzz";
+            div.innerText = "Buzz";
             div.classList.add("buzz");
 
         } else {
-            div.textContent = i;
+            div.innerText = i;
             div.classList.add("number");
 
             // Each safe number has a 30% chance of becoming a target
@@ -137,7 +140,7 @@ function generate() {
         container.appendChild(div);
     }
 
-    statusText.textContent = "Score: 0 / " + targetScore;
+    statusText.innerText = "Score: 0 / " + targetScore;
 
     return true;
 }
@@ -148,8 +151,11 @@ function startGame() {
 
     cancelAnimationFrame(animationFrame);
     container.classList.remove("playing");
+    container.classList.remove("game-over");
+    container.classList.remove("game-won");
+    message.innerText = "";
 
-    message.textContent = "";
+    startTime = Date.now();
 
     // Restore collected targets for a new attempt
     const collectedBlocks = container.querySelectorAll(".collected");
@@ -161,7 +167,7 @@ function startGame() {
 
     // Check if the field contains any targets
     if (targetScore === 0) {
-        message.textContent = "There are no targets! Generate a new field.";
+        message.innerText = "There are no targets! Generate a new field.";
         return;
     }
 
@@ -170,7 +176,7 @@ function startGame() {
     playing = true;
     mouseInside = false;
 
-    statusText.textContent = "Score: 0 / " + targetScore;
+    statusText.innerText = "Score: 0 / " + targetScore;
 
     // Start CSS animations
     container.classList.add("playing");
@@ -191,7 +197,7 @@ function touchBlock(block) {
 
         score++;
 
-        statusText.textContent =
+        statusText.innerText =
             "Score: " + score + " / " + targetScore;
 
         if (score >= targetScore) {
@@ -234,7 +240,15 @@ function endGame(text) {
     cancelAnimationFrame(animationFrame);
     container.classList.remove("playing");
 
-    statusText.textContent = text + " Score: " + score + " / " + targetScore;
+    if (score >= targetScore) {
+        container.classList.add("game-won");
+    } else {
+        container.classList.add("game-over");
+    }
+
+    const time = (Date.now() - startTime) / 1000;
+
+    statusText.innerText = text + " | Score: " + score + " / " + targetScore + " | Time: " + time.toFixed(1) + " s";
 }
 
 // MOUSE EVENTS

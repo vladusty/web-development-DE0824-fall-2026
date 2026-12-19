@@ -95,6 +95,16 @@ main div {
     color: white;
 }
 
+/* Game result */
+.game-over {
+    border-color: red;
+    outline: 5px solid red;
+}
+
+.game-won {
+    border-color: rgb(0, 191, 0);
+    outline: 5px solid rgb(0, 191, 0);
+}
 
 /* Fizz animation */
 .playing .fizz {
