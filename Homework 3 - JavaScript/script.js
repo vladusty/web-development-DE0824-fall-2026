@@ -128,6 +128,12 @@ function generate() {
             }
         }
 
+        if (!div.classList.contains("number")) {
+            // Random duration of one animation
+            div.style.animationDuration = randomInt(1, 6) + "s";
+            div.style.animationDelay = -randomInt(0, 6) + "s";
+        }
+
         container.appendChild(div);
     }
 
